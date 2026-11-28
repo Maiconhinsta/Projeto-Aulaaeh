@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aulaê - Aprenda com quem sabe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="onboarding">
+  <div class="story-bar"><div><i id="bar1"></i></div><div><i id="bar2"></i></div><div><i id="bar3"></i></div></div>
+  <div class="logo">Aula<span>ê</span></div>
+  <div class="sub">Aprenda com quem sabe, perto de você</div>
+  <div class="step active" id="step1">
+    <h2>Qual é o seu nome?</h2>
+    <p>Pra gente te chamar certinho no app.</p>
+    <label>Seu nome</label>
+    <input id="inNome" placeholder="Ex: Maicon">
+    <div class="msg" id="msg1"></div>
+    <div class="avatar-box" id="avatarCadastro">📸</div>
+    <p class="muted" style="text-align:center">Sua foto vai aparecer aqui na hora que você escolher.</p>
+    <video id="camVideo" autoplay playsinline></video>
+    <button class="btn btn-light" id="btnCamCadastro">📷 Abrir câmera</button>
+    <button class="btn btn-dark hidden" id="btnTirarFoto">📸 Tirar foto</button>
+    <button class="btn btn-light" id="btnFotoCadastro">🖼️ Escolher da galeria</button>
+    <input type="file" id="fileFotoCadastro" accept="image/*" style="display:none">
+    <button class="btn-main" id="btnTo2">Continuar →</button>
+    <p class="terms">Ao continuar você concorda com nossos <a href="#" id="linkSafety1">Termos e Segurança</a></p>
+  </div>
+  <div class="step" id="step2">
+    <h2>Você quer aprender ou ensinar?</h2>
+    <p>Você pode ser os dois no Aulaê.</p>
+    <div class="opt-grid">
+      <div class="opt sel">🎓<br>Aluno</div>
+      <div class="opt">👨‍🏫<br>Professor</div>
+      <div class="opt">🔥<br>Os dois</div>
+    </div>
+    <button class="btn-main" id="btnTo3">Continuar →</button>
+    <button class="btn-ghost" id="btnBack1">← Voltar</button>
+  </div>
+  <div class="step" id="step3">
+    <h2>Quase lá, <span id="nomeShow">Maicon</span>!</h2>
+    <p>Você começa com saldo zero. Recarregue o valor que você quiser, do seu bolso, quando quiser agendar.</p>
+    <div class="profile-bar">
+      <b>Perfil verificado: <span id="pctLabel">70%</span></b>
+      <div class="bar-bg"><i id="pctBar" style="width:70%"></i></div>
+    </div>
+    <button class="btn btn-dark" id="btnFace">📸 Fazer verificação facial</button>
+    <button class="btn-main" id="btnEnter">Entrar no Aulaê →</button>
+    <button class="btn-ghost" id="btnBack2">← Voltar</button>
+    <p class="terms"><a href="#" id="linkSafety2">Como o Aulaê te protege</a></p>
+  </div>
+</div>
+<div id="app">
+  <header>
+    <div class="logo" style="font-size:24px">Aula<span>ê</span></div>
+    <input id="buscaHeader" placeholder="🔍 Buscar professor, aula..." style="max-width:280px;margin:0 10px">
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="chip">💰 <span id="creditos">0</span> créditos</span>
+      <button class="icon-btn" id="btnNotif">🔔</button>
+      <button class="icon-btn" id="btnSafetyTop">🛡️</button>
+    </div>
+  </header>
+  <div class="wrap" id="page-feed">
+    <div class="pwa-banner" id="pwaBanner" style="display:none">
+      <span><b>📱 Instalar Aulaê</b></span>
+      <button class="btn btn-light" id="btnInstall" style="flex:none;padding:10px 16px">Instalar</button>
+    </div>
+    <div class="desktop-layout">
+      <aside class="sidebar-left">
+        <div class="card">
+          <b>📚 Todas as categorias</b>
+          <p class="muted" style="margin-top:6px">Clica pra ver os professores</p>
+          <div class="cat-list">
+            <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">7</span></div>
+            <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
+            <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
+            <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
+            <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
+            <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
+            <div class="cat-item" data-cat="Violão"><span>🎸 Violão</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Inglês"><span>🇺🇸 Inglês</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Matemática"><span>🧮 Matemática</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Culinária"><span>🍳 Culinária</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Fotografia"><span>📷 Fotografia</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Dança"><span>💃 Dança</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Natação"><span>🏊 Natação</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Costura"><span>🧵 Costura</span><span class="cat-count">Em breve</span></div>
+            <div class="cat-item" data-cat="Informática"><span>💻 Informática</span><span class="cat-count">Em breve</span></div>
+          </div>
+        </div>
+        <div class="card" style="background:#111;color:#fff">
+          <b style="color:#fff">🎁 Indique e ganhe</b>
+          <p style="color:#ccc;font-size:13px;margin-top:6px;line-height:1.5">Indique um amigo e ganhe +10 créditos quando ele fizer a primeira aula.</p>
+          <button class="btn btn-light" id="btnIndicar" style="margin-top:10px">Indicar amigo</button>
+        </div>
+      </aside>
+      <main class="feed-center">
+        <div class="card">
+          <b>O que você quer ensinar hoje?</b>
+          <textarea id="postText" placeholder="Ex: Vou dar aula de surf amanhã 05:30 na Atalaia, 3 vagas!"></textarea>
+          <div class="actions"><button class="btn btn-dark" id="btnPublicar">Publicar no Feed</button></div>
+        </div>
+        <div class="card">
+          <b>🔍 O que você quer aprender?</b>
+          <div style="margin-top:8px">
+            <span class="pill feed-cat-pill" data-cat="Surf">🏄 Surf</span><span class="pill feed-cat-pill" data-cat="Xadrez">♟️ Xadrez</span><span class="pill feed-cat-pill" data-cat="Age of Empires">🎮 Age of Empires</span><span class="pill feed-cat-pill" data-cat="Penteado Afro">💇 Penteado Afro</span><span class="pill feed-cat-pill" data-cat="Skate">🛹 Skate</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">🏄</div><div><b>Lekinho - A Lenda</b> <span class="badge">Verificado</span><div class="muted">Surf - Atalaia - agora</div></div></div></div>
+          <p style="margin-top:12px">Maré boa amanhã 05:30, vou abrir 3 vagas! Quem quer ficar em pé na prancha pela primeira vez? 🏄🔥</p>
+          <div class="media-preview"><video controls preload="metadata" playsinline poster="https://images.pexels.com/photos/390051/surfing-wave-surf-surfer-390051.jpeg?auto=compress&cs=tinysrgb&w=800" src="https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4" style="width:100%;border-radius:12px;background:#000"></video></div>
+          <div class="actions"><button class="btn btn-light">❤️ 42</button><button class="btn btn-light">💬 8</button><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60">Agendar R$60</button></div>
+        </div>
+        <div class="card">
+          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">💇</div><div><b>Susuh</b> <span class="badge">Verificado</span><div class="muted">Penteado Afro - Aracaju</div></div></div></div>
+          <p style="margin-top:12px">Aula de penteado afro hoje! Vou fazer a trança na modelo e passar as dicas pro aluno do lado. Quem vai? ✨</p>
+          <div class="media-preview foto-susuh-wrap"><img class="foto-susuh" src="https://images.squarespace-cdn.com/content/v1/64086d2ab53d3c75fbd333da/c41d4d9d-d9d8-4fc7-96ce-14a74bfcadbf/tempImageL5Zbba.jpg?format=1000w" alt="Foto inteira: professora fazendo trança, modelo sentada recebendo a trança, aluno em pé aprendendo"></div>
+          <p class="muted" style="margin-top:8px">Foto inteira: professora fazendo a trança, modelo sentada recebendo, aluno em pé aprendendo as dicas.</p>
+          <div class="actions"><button class="btn btn-light">❤️ 38</button><button class="btn btn-light">💬 12</button><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50">Agendar R$50</button></div>
+        </div>
+        <div class="card">
+          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">♟️</div><div><b>Nailton</b> <span class="badge">Novo</span><div class="muted">Xadrez - Age of Empires - Aracaju</div></div></div></div>
+          <p style="margin-top:12px">Fala galera! Dou aula de Xadrez ♟️ e de Age of Empires 🎮. Do zero ao torneio.</p>
+          <div class="actions"><button class="btn btn-light">❤️ 25</button><button class="btn btn-light">💬 6</button><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40">Agendar R$40</button></div>
+        </div>
+      </main>
+      <aside class="sidebar-right">
+        <div class="card">
+          <b>⭐ Professores em destaque</b>
+          <div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
+          <div class="side-prof"><div class="avatar">💇</div><div><b>Susuh</b><div class="muted">Penteado Afro - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
+          <div class="side-prof"><div class="avatar">♟️</div><div><b>Nailton</b><div class="muted">Xadrez - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
+        </div>
+        <div class="card">
+          <b>🛡️ Como funciona</b>
+          <p class="muted" style="margin-top:8px;line-height:1.6">1. Escolhe o professor<br>2. Paga 50% de sinal pra agendar<br>3. Faz a aula em lugar público<br>4. Paga os outros 50% ao concluir</p>
+        </div>
+        <div class="card" style="background:#FFF3E8">
+          <b>📅 Sua próxima aula</b>
+          <p class="muted" style="margin-top:6px">Nenhuma aula marcada. Vai em Agenda e marca a sua!</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="wrap hidden" id="page-buscar">
+    <div class="card">
+      <b>🔍 Buscar professor</b>
+      <input id="buscaNome" placeholder="Digite nome, Xadrez, Surf, Age of Empires...">
+      <label>Preço máximo: <b id="filtroPrecoVal">R$ 100,00</b></label>
+      <input type="range" id="filtroPreco" min="20" max="100" value="100">
+      <p class="muted">Arraste a barrinha e veja o valor em reais mudar na hora.</p>
+      <div id="filtrosCat" style="margin-top:10px">
+        <span class="pill sel" data-cat="Tudo">Tudo</span>
+        <span class="pill" data-cat="Surf">🏄 Surf</span>
+        <span class="pill" data-cat="Xadrez">♟️ Xadrez</span>
+        <span class="pill" data-cat="Age of Empires">🎮 Age of Empires</span>
+        <span class="pill" data-cat="Penteado Afro">💇 Penteado Afro</span>
+        <span class="pill" data-cat="Skate">🛹 Skate</span>
+      </div>
+      <p class="muted" style="margin-top:10px"><b><span id="qtdResult">0</span> professores encontrados</b></p>
+    </div>
+    <div id="listaProfessores"></div>
+  </div>
+  <div class="wrap hidden" id="page-agenda">
+    <div class="card">
+      <b>📅 Sua Agenda</b>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+        <button class="btn btn-light" id="btnMesPrev" style="flex:none;padding:8px 14px">◀</button>
+        <b id="calMesAno">Novembro de 2026</b>
+        <button class="btn btn-light" id="btnMesNext" style="flex:none;padding:8px 14px">▶</button>
+      </div>
+      <p class="muted" style="margin-top:8px">🟠 Laranja = hoje &nbsp; 🟢 Verde = dia com aula &nbsp; Cinza claro = dia que já passou</p>
+      <div class="cal-grid" id="calGrid"></div>
+      <label>Professor</label>
+      <select id="profAula"><option data-preco="60">Lekinho - Surf</option><option data-preco="50">Susuh - Penteado Afro</option><option data-preco="40">Nailton - Xadrez</option><option data-preco="40">Nailton - Age of Empires</option><option data-preco="40">Ana - Xadrez</option><option data-preco="45">Carlos - Skate</option></select>
+      <button class="btn btn-dark" id="btnSalvarAgenda" style="margin-top:12px">Agendar</button>
+      <button class="btn btn-light" id="btnTestarAlarme" style="margin-top:8px">⏰ Testar despertador</button>
+      <button class="btn btn-light" id="btnTestarNotif" style="margin-top:8px">🔔 Testar notificação</button>
+    </div>
+    <div id="listaAgenda"></div>
+  </div>
+  <div class="wrap hidden" id="page-chat">
+    <div class="card">
+      <b>💬 Chat</b>
+      <p class="muted">Fale com seu professor antes da aula. Encontro sempre em lugar público.</p>
+      <div style="margin-top:12px"><b id="chatNome">Chat Lekinho</b><div id="chatMsgs"><div class="chat-bubble">Fala! Amanhã 05:30 na Atalaia, maré boa! 🏄</div></div><input id="chatInput" placeholder="Digite sua mensagem..."><button class="btn btn-dark" id="btnEnviarChat" style="margin-top:8px">Enviar</button></div>
+    </div>
+  </div>
+  <div class="wrap hidden" id="page-perfil">
+    <div class="card">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="prof-avatar" id="perfilAvatar">M</div>
+        <div><b id="perfilNome">Maicon</b><div class="muted">Aluno e Professor - Aracaju</div><div class="stars">★ 5.0 - 40 aulas</div></div>
+      </div>
+      <button class="btn btn-dark" id="btnEditarPerfil" style="margin-top:12px">✏️ Editar Perfil</button>
+      <div id="editPerfilBox" style="display:none;margin-top:12px;text-align:left">
+        <label>Nome</label><input id="editNome" placeholder="Seu nome">
+        <label>Sua descrição - vai aparecer em Buscar</label><textarea id="editBio" placeholder="Ex: Dou aula de surf há 5 anos, atendo na Atalaia e a domicílio..."></textarea>
+        <label>Foto de perfil</label><input type="file" id="editFoto" accept="image/*">
+        <button class="btn btn-dark" id="btnSalvarPerfil" style="margin-top:10px">Salvar mudanças</button>
+      </div>
+      <button class="btn btn-light" id="btnIndicarPerfil" style="margin-top:10px">🎁 Indicar amigo +10 créditos</button>
+      <button class="btn btn-light" id="btnAtivarNotif" style="margin-top:8px">🔔 Ativar notificações</button>
+    </div>
+    <div class="card">
+      <b>💰 Carteira</b>
+      <p style="font-size:28px;font-weight:900;margin-top:8px">R$ <span id="saldoReais">0,00</span></p>
+      <p class="muted"><span class="saldoTxt">0</span> créditos - 1 crédito = R$1 - Você coloca do seu bolso quando quiser.</p>
+      <button class="btn btn-dark" id="btnRecarregar" style="margin-top:10px">➕ Recarregar</button>
+      <button class="btn btn-light" id="btnVerCarteira" style="margin-top:8px">Ver extrato</button>
+      <button class="btn btn-light" id="btnCopiarPix" style="margin-top:8px">📋 Copiar Pix</button>
+      <div id="extratoBox" style="display:none;margin-top:12px"><b>Extrato</b><div id="extratoList"></div></div>
+    </div>
+    <div class="card"><b>⭐ Minhas avaliações</b><div id="listaAvaliacoes"></div></div>
+    <div class="card"><button class="btn btn-light" id="btnIndicar">🎁 Indicar amigo</button></div>
+  </div>
+  <nav>
+    <button class="sel" data-page="feed"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Início</span></button>
+    <button data-page="buscar"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="nav-label">Buscar</span></button>
+    <button data-page="agenda"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="nav-label">Agenda</span></button>
+    <button data-page="chat"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z"/></svg></span><span class="nav-label">Chat</span></button>
+    <button data-page="perfil"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span class="nav-label">Perfil</span></button>
+  </nav>
+</div>
+<div class="modal" id="modalPay"><div class="sheet">
+  <h3>💳 Pagamento - Pacote + Sinal</h3>
+  <p id="payDesc">Aula com Lekinho</p>
+  <div style="margin-top:12px"><b>Valor: <span id="payValor">R$ 60,00</span></b><br><span class="muted">Professor recebe: <span id="payProf">R$ 54,00</span> - Aulaê: <span id="payTaxa">R$ 6,00</span> - Total: <b id="payTotal">R$ 60,00</b></span></div>
+  <div class="pay-opt sel" id="optCredito"><b>💰 Crédito Aulaê</b><br><span class="muted">Tira do seu saldo na hora</span></div>
+  <div class="pay-opt" id="optPix"><b>📱 Pix</b><br><span class="muted">Não tira do saldo, paga em R$</span></div>
+  <div class="qr-box" id="pixBox" style="display:none"><b>QR Code Pix</b><p class="muted">pagamento@aulae.com.br</p></div>
+  <button class="btn-main" id="btnConfirmPay">PAGAR SINAL E AGENDAR</button>
+  <button class="close-modal">Fechar</button>
+</div></div>
+<div class="modal" id="modalAvaliar"><div class="sheet">
+  <h3>⭐ Avaliar aula</h3><p id="avaliarDesc">Como foi sua aula?</p>
+  <div style="text-align:center;margin:12px 0"><button class="star-btn on" data-star="1">★</button><button class="star-btn on" data-star="2">★</button><button class="star-btn on" data-star="3">★</button><button class="star-btn on" data-star="4">★</button><button class="star-btn on" data-star="5">★</button></div>
+  <textarea id="avaliarTexto" placeholder="Conta como foi a aula..."></textarea>
+  <button class="btn-main" id="btnEnviarAvaliacao">Enviar avaliação</button>
+  <button class="close-modal">Fechar</button>
+</div></div>
+<div class="modal" id="modalRecarga"><div class="sheet">
+  <h3>➕ Recarregar créditos</h3><p class="muted">1 crédito = R$1. Você coloca do seu bolso. Recarga SOMA no seu saldo, não zera.</p>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-light" data-rec="20">R$20</button><button class="btn btn-light sel" data-rec="50">R$50</button><button class="btn btn-light" data-rec="100">R$100</button></div>
+  <button class="btn-main" id="btnConfirmRecarga">Confirmar recarga</button>
+  <button class="close-modal">Fechar</button>
+</div></div>
+<div class="modal" id="modalIndicar"><div class="sheet">
+  <h3>🎁 Indicar amigo</h3><p>Indique e ganhe <b>+10 créditos</b> quando seu amigo fizer a primeira aula.</p>
+  <button class="btn-main" id="btnConfirmIndicar">Enviar convite +10</button>
+  <button class="close-modal">Fechar</button>
+</div></div>
+<div class="modal" id="modalSafety"><div class="sheet">
+  <h3>🛡️ Segurança Aulaê</h3><p class="muted">1. Encontro sempre em lugar público e movimentado.<br>2. Nunca pague por fora do app.<br>3. Sinal fixo de 50% protege professor e aluno.<br>4. Se algo der errado, denuncie aqui.</p>
+  <button class="btn-main close-modal">Entendi, voltar</button>
+</div></div>
+<script src="app.js"></script>
+</body>
+</html>
