@@ -1,5 +1,113 @@
 document.addEventListener('DOMContentLoaded', function () {
-  var users = ['@Carlos', '@Susuh', '@Lekinho', '@Rodrigo', '@Ana', '@Maicon', '@Nailton'];
+  // ============================================================
+  // [SUPABASE - LIGAMENTO AO BANCO]
+  // ============================================================
+  var SUPABASE_URL = 'https://qnukzsgpzylynrquuxjl.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_Td_oFUBFjlYzf6eSr3N1nw_mPBewk5S';
+  var SUPABASE_HEADERS = {
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Content-Type': 'application/json',
+    'Prefer': 'return=representation'
+  };
+
+  function sbGet(tabela) {
+    return fetch(SUPABASE_URL + '/rest/v1/' + tabela + '?select=*', { headers: SUPABASE_HEADERS })
+      .then(function(r){ return r.json(); })
+      .catch(function(){ return null; });
+  }
+  function sbPost(tabela, dados) {
+    return fetch(SUPABASE_URL + '/rest/v1/' + tabela, { method: 'POST', headers: SUPABASE_HEADERS, body: JSON.stringify(dados) })
+      .catch(function(){});
+  }
+  function profDoBancoParaApp(p) {
+    var emojiPorCat = { 'Surf': '🏄', 'Penteado Afro': '💇', 'Xadrez': '♟️', 'Age of Empires': '♟️', 'Skate': '🛹', 'Culinária': '🍕', 'Pizza': '🍕' };
+    return {
+      nome: p.nome,
+      cat: p.categoria || 'Surf',
+      cats: [p.categoria || 'Surf'],
+      preco: Number(p.preco) || 50,
+      nota: Number(p.nota) || 5.0,
+      somaNotas: Number(p.nota || 5) * 10,
+      qtdNotas: 10,
+      aulas: 0,
+      local: p.local || 'Aracaju',
+      emoji: emojiPorCat[p.categoria] || '👤',
+      bio: p.bio || '',
+      depo: '',
+      foto: p.foto_url || '',
+      verificado: !!p.verificado,
+      _doSupabase: true
+    };
+  }
+  function profDoAppParaBanco(p) {
+    return { nome: p.nome, categoria: p.cat, preco: p.preco, nota: p.nota, local: p.local, bio: p.bio || '', foto_url: p.foto || '', verificado: !!p.verificado };
+  }
+  // Remove duplicatas por nome, mantendo o primeiro
+  function limparDuplicatasProfs() {
+    var vistos = {};
+    var limpos = [];
+    for (var i = 0; i < profs.length; i++) {
+      if (!vistos[profs[i].nome]) { vistos[profs[i].nome] = true; limpos.push(profs[i]); }
+    }
+    profs = limpos;
+  }
+  function carregarProfessoresDoSupabase() {
+    return sbGet('professores').then(function(lista){
+      if (!lista || !lista.length) return;
+      // Deduplica o que veio do banco também
+      var vistosBanco = {};
+      var listaLimpa = [];
+      lista.forEach(function(p){ if(!vistosBanco[p.nome]){ vistosBanco[p.nome]=true; listaLimpa.push(p); } });
+      listaLimpa.forEach(function(pBanco){
+        var novo = profDoBancoParaApp(pBanco);
+        var existente = null;
+        for (var i=0; i<profs.length; i++) { if (profs[i].nome === novo.nome) { existente = profs[i]; break; } }
+        if (existente) {
+          existente.cat = novo.cat; existente.cats = novo.cats; existente.preco = novo.preco;
+          existente.nota = novo.nota; existente.local = novo.local; existente.bio = novo.bio || existente.bio;
+          if (novo.foto) existente.foto = novo.foto;
+          existente._doSupabase = true;
+        } else {
+          profs.push(novo);
+        }
+      });
+      limparDuplicatasProfs();
+      try { salvarTudo(); } catch(e) {}
+      try { renderProfs(); } catch(e) {}
+      console.log('[Aulaê + Supabase] Professores carregados do banco:', listaLimpa.length);
+    });
+  }
+  // CORRIGIDO: só sincroniza 1 vez, nunca mais duplica
+  function sincronizarComSupabase() {
+    if (window._aulaeJaSincronizou) return;
+    window._aulaeJaSincronizou = true;
+    profs.forEach(function(p){
+      if (!p._doSupabase) {
+        p._doSupabase = true;
+        sbPost('professores', profDoAppParaBanco(p));
+      }
+    });
+    if (typeof agendaSalva !== 'undefined' && agendaSalva.length) {
+      var ultima = agendaSalva[0];
+      if (ultima && !ultima._noSupabase) {
+        ultima._noSupabase = true;
+        sbPost('aulas', { professor_nome: ultima.prof || ultima.texto || '', aluno_nome: state.nome || 'Maicon', data_aula: ultima.ano ? (ultima.ano + '-' + String(ultima.mes+1).padStart(2,'0') + '-' + String(ultima.dia).padStart(2,'0')) : null, total: Number(ultima.total)||0, sinal: Number(ultima.sinal)||0, restante: Number(ultima.restante)||0, status: ultima.status || 'aguardando' });
+      }
+    }
+    if (typeof avaliacoesSalvas !== 'undefined' && avaliacoesSalvas.length) {
+      var ultAv = avaliacoesSalvas[0];
+      if (ultAv && !ultAv._noSupabase) {
+        ultAv._noSupabase = true;
+        sbPost('avaliacoes', { professor_nome: ultAv.prof || '', aluno_nome: state.nome || 'Maicon', nota: Number(ultAv.nota)||5, texto: ultAv.texto || '' });
+      }
+    }
+  }
+  // ============================================================
+  // FIM DO BLOCO SUPABASE
+  // ============================================================
+
+  var users = ['@Carlos', '@Susuh', '@Lekinho', '@Rodrigo', '@Ana', '@Maicon', '@Nailton', '@Arthur'];
   var defaultProfs = [
     { nome: 'Lekinho - A Lenda', cat: 'Surf', cats: ['Surf'], preco: 60, nota: 4.9, somaNotas: 49, qtdNotas: 10, aulas: 128, local: 'Atalaia', emoji: '🏄', bio: '', depo: '' },
     { nome: 'Susuh', cat: 'Penteado Afro', cats: ['Penteado Afro'], preco: 50, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 96, local: 'Aracaju', emoji: '💇', bio: '', depo: '' },
@@ -7,7 +115,8 @@ document.addEventListener('DOMContentLoaded', function () {
     { nome: 'Nailton', cat: 'Xadrez', cats: ['Xadrez', 'Age of Empires'], preco: 40, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 12, local: 'Aracaju', emoji: '♟️', bio: '', depo: '' },
     { nome: 'Rodrigo', cat: 'Surf', cats: ['Surf'], preco: 60, nota: 4.7, somaNotas: 47, qtdNotas: 10, aulas: 82, local: 'Atalaia', emoji: '🏄', bio: '', depo: '' },
     { nome: 'Carlos', cat: 'Skate', cats: ['Skate'], preco: 45, nota: 4.8, somaNotas: 48, qtdNotas: 10, aulas: 61, local: 'Orla', emoji: '🛹', bio: '', depo: '' },
-    { nome: 'Maicon Scofield', cat: 'Surf', cats: ['Surf'], preco: 55, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 40, local: 'Aracaju', emoji: '🏄', bio: '', depo: '' }
+    { nome: 'Maicon Scofield', cat: 'Surf', cats: ['Surf'], preco: 55, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 40, local: 'Aracaju', emoji: '🏄', bio: '', depo: '' },
+    { nome: 'Arthur', cat: 'Culinária', cats: ['Culinária', 'Pizza'], preco: 70, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 18, local: 'Aracaju', emoji: '🍕', bio: 'Pizza com massa de fermentação natural, do zero. Aprende a fazer em casa, massa, molho e forno. Também ensino outras receitas.', depo: '' }
   ];
   var PACOTES = [
     { qtd: 1, label: 'Avulso - 1 aula', desc: 0 },
@@ -37,6 +146,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (!profs.some(function(p){ return p.nome === 'Nailton'; })) {
     profs.push({ nome: 'Nailton', cat: 'Xadrez', cats: ['Xadrez', 'Age of Empires'], preco: 40, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 12, local: 'Aracaju', emoji: '♟️', bio: '', depo: '' });
+  }
+  if (!profs.some(function(p){ return p.nome === 'Arthur'; })) {
+    profs.push({ nome: 'Arthur', cat: 'Culinária', cats: ['Culinária', 'Pizza'], preco: 70, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 18, local: 'Aracaju', emoji: '🍕', bio: 'Pizza com massa de fermentação natural, do zero. Aprende a fazer em casa, massa, molho e forno. Também ensino outras receitas.', depo: '' });
   }
   function salvarTudo() {
     try {
@@ -125,8 +237,8 @@ document.addEventListener('DOMContentLoaded', function () {
     lista.innerHTML = '';
     var filtrados = profs.filter(function (p) {
       var listaCats = p.cats || [p.cat];
-      var matchCat = state.catFiltro === 'Tudo' || listaCats.includes(state.catFiltro);
-      var matchNome = p.nome.toLowerCase().includes(busca) || p.cat.toLowerCase().includes(busca) || listaCats.join(' ').toLowerCase().includes(busca);
+      var matchCat = state.catFiltro === 'Tudo' || listaCats.includes(state.catFiltro) || (state.catFiltro==='Culinária' && listaCats.includes('Pizza')) || (state.catFiltro==='Pizza' && listaCats.includes('Culinária'));
+      var matchNome = p.nome.toLowerCase().includes(busca) || p.cat.toLowerCase().includes(busca) || listaCats.join(' ').toLowerCase().includes(busca) || (p.bio||'').toLowerCase().includes(busca);
       return matchCat && matchNome && p.preco <= maxPreco;
     });
     var qr=document.getElementById('qtdResult'); if(qr) qr.textContent = filtrados.length;
@@ -227,6 +339,7 @@ document.addEventListener('DOMContentLoaded', function () {
   var bci=document.getElementById('btnConfirmIndicar'); if(bci) bci.addEventListener('click', function(){ state.creditos+=10; addExtrato('Indicação +10', '+10 créditos'); updateSaldo(); salvarTudo(); document.getElementById('modalIndicar').classList.remove('open'); alert('Convite enviado! +10 créditos.'); });
   var bip=document.getElementById('btnIndicarPerfil'); if(bip) bip.addEventListener('click', function(){ document.getElementById('modalIndicar').classList.add('open'); });
   var bi=document.getElementById('btnIndicar'); if(bi) bi.addEventListener('click', function(){ document.getElementById('modalIndicar').classList.add('open'); });
+  document.querySelectorAll('.btnIndicarSide').forEach(function(b){ b.addEventListener('click', function(){ document.getElementById('modalIndicar').classList.add('open'); }); });
   var bec=document.getElementById('btnEnviarChat'); if(bec) bec.addEventListener('click', function(){ var inp=document.getElementById('chatInput'); if(!inp || !inp.value.trim()) return; var box=document.getElementById('chatMsgs'); var b=document.createElement('div'); b.className='chat-bubble me'; b.textContent=inp.value; box.appendChild(b); inp.value=''; });
   var bs1=document.getElementById('linkSafety1'); if(bs1) bs1.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('modalSafety').classList.add('open'); });
   var bs2=document.getElementById('linkSafety2'); if(bs2) bs2.addEventListener('click', function(e){ e.preventDefault(); document.getElementById('modalSafety').classList.add('open'); });
@@ -245,4 +358,10 @@ document.addEventListener('DOMContentLoaded', function () {
   var bep=document.getElementById('btnEditarPerfil'); if(bep) bep.addEventListener('click', function(){ var box=document.getElementById('editPerfilBox'); if(box) box.style.display = box.style.display==='none' ? 'block' : 'none'; var en=document.getElementById('editNome'); if(en) en.value = state.nome; var eb=document.getElementById('editBio'); if(eb){ var meu=profs.find(function(p){ return p.nome===state.nome || p.nome.indexOf(state.nome)===0; }); if(meu) eb.value = meu.bio || ''; } });
   var bsp=document.getElementById('btnSalvarPerfil'); if(bsp) bsp.addEventListener('click', function(){ var novo=document.getElementById('editNome').value.trim(); if(novo){ state.nome=novo; var pn=document.getElementById('perfilNome'); if(pn) pn.textContent=novo; var ns=document.getElementById('nomeShow'); if(ns) ns.textContent=novo.split(' ')[0]; } var bio=document.getElementById('editBio'); if(bio){ var meu=profs.find(function(p){ return p.nome===state.nome; }); if(meu) meu.bio=bio.value.trim(); if(!meu && state.nome){ profs.push({ nome: state.nome, cat: 'Surf', cats: ['Surf'], preco: 50, nota: 5.0, somaNotas: 50, qtdNotas: 10, aulas: 0, local: 'Aracaju', emoji: '👤', bio: bio.value.trim(), depo: '' }); } } var file=document.getElementById('editFoto').files[0]; if(file){ var reader=new FileReader(); reader.onload=function(e){ state.foto=e.target.result; var pa=document.getElementById('perfilAvatar'); if(pa) pa.innerHTML='<img src="'+state.foto+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'; salvarTudo(); renderProfs(); }; reader.readAsDataURL(file); } else { salvarTudo(); renderProfs(); } alert('Perfil atualizado! Sua descrição agora aparece em Buscar.'); var box=document.getElementById('editPerfilBox'); if(box) box.style.display='none'; });
   var bins=document.getElementById('btnInstall'); if(bins) bins.addEventListener('click', function(){ alert('No seu celular: 3 pontinhos do Chrome > Instalar app / Adicionar à tela inicial'); });
+
+  // ATIVAÇÃO SUPABASE - SEM setInterval, SEM duplicata
+  carregarProfessoresDoSupabase();
+  document.addEventListener('click', function(){
+    setTimeout(function(){ try { sincronizarComSupabase(); } catch(e){} }, 800);
+  });
 });

@@ -61,161 +61,146 @@
       <button class="icon-btn" id="btnSafetyTop">🛡️</button>
     </div>
   </header>
+
+  <!-- FEED -->
   <div class="wrap" id="page-feed">
-    <div class="pwa-banner" id="pwaBanner" style="display:none">
-      <span><b>📱 Instalar Aulaê</b></span>
-      <button class="btn btn-light" id="btnInstall" style="flex:none;padding:10px 16px">Instalar</button>
-    </div>
     <div class="desktop-layout">
       <aside class="sidebar-left">
-        <div class="card">
-          <b>📚 Todas as categorias</b>
-          <p class="muted" style="margin-top:6px">Clica pra ver os professores</p>
-          <div class="cat-list">
-            <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">7</span></div>
-            <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
-            <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
-            <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
-            <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
-            <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
-            <div class="cat-item" data-cat="Violão"><span>🎸 Violão</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Inglês"><span>🇺🇸 Inglês</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Matemática"><span>🧮 Matemática</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Culinária"><span>🍳 Culinária</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Fotografia"><span>📷 Fotografia</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Dança"><span>💃 Dança</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Natação"><span>🏊 Natação</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Costura"><span>🧵 Costura</span><span class="cat-count">Em breve</span></div>
-            <div class="cat-item" data-cat="Informática"><span>💻 Informática</span><span class="cat-count">Em breve</span></div>
-          </div>
-        </div>
-        <div class="card" style="background:#111;color:#fff">
-          <b style="color:#fff">🎁 Indique e ganhe</b>
-          <p style="color:#ccc;font-size:13px;margin-top:6px;line-height:1.5">Indique um amigo e ganhe +10 créditos quando ele fizer a primeira aula.</p>
-          <button class="btn btn-light" id="btnIndicar" style="margin-top:10px">Indicar amigo</button>
-        </div>
+        <div class="card"><b>📚 Todas as categorias</b><p class="muted" style="margin-top:6px">Clica pra ver os professores</p><div class="cat-list">
+          <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">8</span></div>
+          <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Culinária"><span>🍕 Culinária / Pizza</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Violão"><span>🎸 Violão</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Inglês"><span>🇺🇸 Inglês</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Matemática"><span>🧮 Matemática</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Fotografia"><span>📷 Fotografia</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Dança"><span>💃 Dança</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Natação"><span>🏊 Natação</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Costura"><span>🧵 Costura</span><span class="cat-count">Em breve</span></div>
+          <div class="cat-item" data-cat="Informática"><span>💻 Informática</span><span class="cat-count">Em breve</span></div>
+        </div></div>
+        <div class="card" style="background:#111;color:#fff"><b style="color:#fff">🎁 Indique e ganhe</b><p style="color:#ccc;font-size:13px;margin-top:6px;line-height:1.5">Indique um amigo e ganhe +10 créditos quando ele fizer a primeira aula.</p><button class="btn btn-light btnIndicarSide" style="margin-top:10px">Indicar amigo</button></div>
       </aside>
       <main class="feed-center">
-        <div class="card">
-          <b>O que você quer ensinar hoje?</b>
-          <textarea id="postText" placeholder="Ex: Vou dar aula de surf amanhã 05:30 na Atalaia, 3 vagas!"></textarea>
-          <div class="actions"><button class="btn btn-dark" id="btnPublicar">Publicar no Feed</button></div>
-        </div>
-        <div class="card">
-          <b>🔍 O que você quer aprender?</b>
-          <div style="margin-top:8px">
-            <span class="pill feed-cat-pill" data-cat="Surf">🏄 Surf</span><span class="pill feed-cat-pill" data-cat="Xadrez">♟️ Xadrez</span><span class="pill feed-cat-pill" data-cat="Age of Empires">🎮 Age of Empires</span><span class="pill feed-cat-pill" data-cat="Penteado Afro">💇 Penteado Afro</span><span class="pill feed-cat-pill" data-cat="Skate">🛹 Skate</span>
-          </div>
-        </div>
-        <div class="card">
-          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">🏄</div><div><b>Lekinho - A Lenda</b> <span class="badge">Verificado</span><div class="muted">Surf - Atalaia - agora</div></div></div></div>
-          <p style="margin-top:12px">Maré boa amanhã 05:30, vou abrir 3 vagas! Quem quer ficar em pé na prancha pela primeira vez? 🏄🔥</p>
-          <div class="media-preview"><video controls preload="metadata" playsinline poster="https://images.pexels.com/photos/390051/surfing-wave-surf-surfer-390051.jpeg?auto=compress&cs=tinysrgb&w=800" src="https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4" style="width:100%;border-radius:12px;background:#000"></video></div>
-          <div class="actions"><button class="btn btn-light">❤️ 42</button><button class="btn btn-light">💬 8</button><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60">Agendar R$60</button></div>
-        </div>
-        <div class="card">
-          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">💇</div><div><b>Susuh</b> <span class="badge">Verificado</span><div class="muted">Penteado Afro - Aracaju</div></div></div></div>
-          <p style="margin-top:12px">Aula de penteado afro hoje! Vou fazer a trança na modelo e passar as dicas pro aluno do lado. Quem vai? ✨</p>
-          <div class="media-preview foto-susuh-wrap"><img class="foto-susuh" src="https://images.squarespace-cdn.com/content/v1/64086d2ab53d3c75fbd333da/c41d4d9d-d9d8-4fc7-96ce-14a74bfcadbf/tempImageL5Zbba.jpg?format=1000w" alt="Foto inteira: professora fazendo trança, modelo sentada recebendo a trança, aluno em pé aprendendo"></div>
-          <p class="muted" style="margin-top:8px">Foto inteira: professora fazendo a trança, modelo sentada recebendo, aluno em pé aprendendo as dicas.</p>
-          <div class="actions"><button class="btn btn-light">❤️ 38</button><button class="btn btn-light">💬 12</button><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50">Agendar R$50</button></div>
-        </div>
-        <div class="card">
-          <div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">♟️</div><div><b>Nailton</b> <span class="badge">Novo</span><div class="muted">Xadrez - Age of Empires - Aracaju</div></div></div></div>
-          <p style="margin-top:12px">Fala galera! Dou aula de Xadrez ♟️ e de Age of Empires 🎮. Do zero ao torneio.</p>
-          <div class="actions"><button class="btn btn-light">❤️ 25</button><button class="btn btn-light">💬 6</button><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40">Agendar R$40</button></div>
-        </div>
+        <div class="card"><b>O que você quer ensinar hoje?</b><textarea id="postText" placeholder="Ex: Vou dar aula de surf amanhã 05:30 na Atalaia, 3 vagas!"></textarea><div class="actions"><button class="btn btn-dark" id="btnPublicar">Publicar no Feed</button></div></div>
+        <div class="card"><b>🔍 O que você quer aprender?</b><div style="margin-top:8px"><span class="pill feed-cat-pill" data-cat="Surf">🏄 Surf</span><span class="pill feed-cat-pill" data-cat="Xadrez">♟️ Xadrez</span><span class="pill feed-cat-pill" data-cat="Age of Empires">🎮 Age of Empires</span><span class="pill feed-cat-pill" data-cat="Penteado Afro">💇 Penteado Afro</span><span class="pill feed-cat-pill" data-cat="Skate">🛹 Skate</span><span class="pill feed-cat-pill" data-cat="Culinária">🍕 Pizza / Culinária</span></div></div>
+        <div class="card"><div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">🏄</div><div><b>Lekinho - A Lenda</b> <span class="badge">Verificado</span><div class="muted">Surf - Atalaia - agora</div></div></div></div><p style="margin-top:12px">Maré boa amanhã 05:30, vou abrir 3 vagas! Quem quer ficar em pé na prancha pela primeira vez? 🏄🔥</p><div class="media-preview"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80&auto=format&fit=crop" alt="Surfista pegando onda - clique pra ver o vídeo" style="cursor:pointer" onclick="document.getElementById('videoLekinho').style.display='block'; this.style.display='none'; document.getElementById('videoLekinho').play()"><video id="videoLekinho" controls preload="none" playsinline poster="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80&auto=format&fit=crop" src="https://videos.pexels.com/video-files/3571264/3571264-hd_1920_1080_30fps.mp4" style="width:100%;border-radius:12px;background:#000;display:none"></video><p class="muted" style="margin-top:6px">👆 Clica na foto pra ver o vídeo do mar</p></div><div class="actions"><button class="btn btn-light">❤️ 42</button><button class="btn btn-light">💬 8</button><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60">Agendar R$60</button></div></div>
+        <div class="card"><div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">🍕</div><div><b>Arthur</b> <span class="badge">Novo - Beta</span><div class="muted">Culinária / Pizza - Aracaju</div></div></div></div><p style="margin-top:12px">Pizza de fermentação natural, do zero! Massa, molho e forno. Quem quer aprender a fazer em casa? 🍕🔥</p><div class="media-preview"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80&auto=format&fit=crop" alt="Pizza de fermentação natural"></div><div class="actions"><button class="btn btn-light">❤️ 31</button><button class="btn btn-light">💬 14</button><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70">Agendar R$70</button></div></div>
+        <div class="card"><div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">💇</div><div><b>Susuh</b> <span class="badge">Verificado</span><div class="muted">Penteado Afro - Aracaju</div></div></div></div><p style="margin-top:12px">Aula de penteado afro hoje! Vou fazer a trança na modelo e passar as dicas pro aluno do lado. Quem vai? ✨</p><div class="media-preview foto-susuh-wrap"><img class="foto-susuh" src="https://images.squarespace-cdn.com/content/v1/64086d2ab53d3c75fbd333da/c41d4d9d-d9d8-4fc7-96ce-14a74bfcadbf/tempImageL5Zbba.jpg?format=1000w" alt="Foto inteira: professora fazendo trança, modelo sentada recebendo a trança, aluno em pé aprendendo"></div><p class="muted" style="margin-top:8px">Foto inteira: professora fazendo a trança, modelo sentada recebendo, aluno em pé aprendendo as dicas.</p><div class="actions"><button class="btn btn-light">❤️ 38</button><button class="btn btn-light">💬 12</button><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50">Agendar R$50</button></div></div>
+        <div class="card"><div class="post-head"><div style="display:flex;gap:10px;align-items:center"><div class="avatar">♟️</div><div><b>Nailton</b> <span class="badge">Novo - Beta</span><div class="muted">Xadrez - Age of Empires - Aracaju</div></div></div></div><p style="margin-top:12px">Fala galera! Dou aula de Xadrez ♟️ e de Age of Empires 🎮. Do zero ao torneio.</p><div class="actions"><button class="btn btn-light">❤️ 25</button><button class="btn btn-light">💬 6</button><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40">Agendar R$40</button></div></div>
       </main>
       <aside class="sidebar-right">
-        <div class="card">
-          <b>⭐ Professores em destaque</b>
-          <div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
-          <div class="side-prof"><div class="avatar">💇</div><div><b>Susuh</b><div class="muted">Penteado Afro - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
-          <div class="side-prof"><div class="avatar">♟️</div><div><b>Nailton</b><div class="muted">Xadrez - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div>
-        </div>
-        <div class="card">
-          <b>🛡️ Como funciona</b>
-          <p class="muted" style="margin-top:8px;line-height:1.6">1. Escolhe o professor<br>2. Paga 50% de sinal pra agendar<br>3. Faz a aula em lugar público<br>4. Paga os outros 50% ao concluir</p>
-        </div>
-        <div class="card" style="background:#FFF3E8">
-          <b>📅 Sua próxima aula</b>
-          <p class="muted" style="margin-top:6px">Nenhuma aula marcada. Vai em Agenda e marca a sua!</p>
-        </div>
+        <div class="card"><b>⭐ Professores em destaque</b><div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">💇</div><div><b>Susuh</b><div class="muted">Penteado Afro - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Susuh - Penteado Afro" data-preco="50" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">🍕</div><div><b>Arthur</b><div class="muted">Pizza - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">♟️</div><div><b>Nailton</b><div class="muted">Xadrez - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div></div>
+        <div class="card"><b>🛡️ Como funciona</b><p class="muted" style="margin-top:8px;line-height:1.6">1. Escolhe o professor<br>2. Paga 50% de sinal pra agendar<br>3. Faz a aula em lugar público<br>4. Paga os outros 50% ao concluir</p></div>
+        <div class="card" style="background:#FFF3E8"><b>📅 Sua próxima aula</b><p class="muted" style="margin-top:6px">Nenhuma aula marcada. Vai em Agenda e marca a sua!</p></div>
       </aside>
     </div>
   </div>
+
+  <!-- BUSCAR -->
   <div class="wrap hidden" id="page-buscar">
-    <div class="card">
-      <b>🔍 Buscar professor</b>
-      <input id="buscaNome" placeholder="Digite nome, Xadrez, Surf, Age of Empires...">
-      <label>Preço máximo: <b id="filtroPrecoVal">R$ 100,00</b></label>
-      <input type="range" id="filtroPreco" min="20" max="100" value="100">
-      <p class="muted">Arraste a barrinha e veja o valor em reais mudar na hora.</p>
-      <div id="filtrosCat" style="margin-top:10px">
-        <span class="pill sel" data-cat="Tudo">Tudo</span>
-        <span class="pill" data-cat="Surf">🏄 Surf</span>
-        <span class="pill" data-cat="Xadrez">♟️ Xadrez</span>
-        <span class="pill" data-cat="Age of Empires">🎮 Age of Empires</span>
-        <span class="pill" data-cat="Penteado Afro">💇 Penteado Afro</span>
-        <span class="pill" data-cat="Skate">🛹 Skate</span>
-      </div>
-      <p class="muted" style="margin-top:10px"><b><span id="qtdResult">0</span> professores encontrados</b></p>
+    <div class="desktop-layout">
+      <aside class="sidebar-left">
+        <div class="card"><b>📚 Todas as categorias</b><div class="cat-list">
+          <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">8</span></div>
+          <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Culinária"><span>🍕 Culinária / Pizza</span><span class="cat-count">1</span></div>
+        </div></div>
+        <div class="card" style="background:#111;color:#fff"><b style="color:#fff">🍕 Novidade Beta</b><p style="color:#ccc;font-size:13px;margin-top:6px;line-height:1.5">Arthur chegou! Pizza de fermentação natural, do zero.</p><button class="btn btn-light btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="margin-top:10px">Ver Arthur</button></div>
+      </aside>
+      <main class="feed-center">
+        <div class="card"><b>🔍 Buscar professor</b><input id="buscaNome" placeholder="Digite nome, Xadrez, Surf, Pizza, Age of Empires..."><label>Preço máximo: <b id="filtroPrecoVal">R$ 100,00</b></label><input type="range" id="filtroPreco" min="20" max="100" value="100"><p class="muted">Arraste a barrinha e veja o valor em reais mudar na hora.</p><div id="filtrosCat" style="margin-top:10px"><span class="pill sel" data-cat="Tudo">Tudo</span><span class="pill" data-cat="Surf">🏄 Surf</span><span class="pill" data-cat="Xadrez">♟️ Xadrez</span><span class="pill" data-cat="Age of Empires">🎮 Age of Empires</span><span class="pill" data-cat="Penteado Afro">💇 Penteado Afro</span><span class="pill" data-cat="Skate">🛹 Skate</span><span class="pill" data-cat="Culinária">🍕 Pizza / Culinária</span></div><p class="muted" style="margin-top:10px"><b><span id="qtdResult">0</span> professores encontrados</b></p></div>
+        <div id="listaProfessores"></div>
+      </main>
+      <aside class="sidebar-right">
+        <div class="card"><b>⭐ Professores em destaque</b><div class="side-prof"><div class="avatar">🍕</div><div><b>Arthur</b><div class="muted">Pizza - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">♟️</div><div><b>Nailton</b><div class="muted">Xadrez - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div></div>
+        <div class="card"><b>💡 Dica de busca</b><p class="muted" style="margin-top:8px;line-height:1.6">Digita "pizza", "fermentação", "surf" ou "xadrez" que aparece na hora. Clica numa categoria da esquerda que filtra também.</p></div>
+        <div class="card" style="background:#FFF3E8"><b>🤝 Sinal fixo 50%</b><p class="muted" style="margin-top:6px">50% pra agendar, 50% pra concluir. Protege os dois lados.</p></div>
+      </aside>
     </div>
-    <div id="listaProfessores"></div>
   </div>
+
+  <!-- AGENDA -->
   <div class="wrap hidden" id="page-agenda">
-    <div class="card">
-      <b>📅 Sua Agenda</b>
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
-        <button class="btn btn-light" id="btnMesPrev" style="flex:none;padding:8px 14px">◀</button>
-        <b id="calMesAno">Novembro de 2026</b>
-        <button class="btn btn-light" id="btnMesNext" style="flex:none;padding:8px 14px">▶</button>
-      </div>
-      <p class="muted" style="margin-top:8px">🟠 Laranja = hoje &nbsp; 🟢 Verde = dia com aula &nbsp; Cinza claro = dia que já passou</p>
-      <div class="cal-grid" id="calGrid"></div>
-      <label>Professor</label>
-      <select id="profAula"><option data-preco="60">Lekinho - Surf</option><option data-preco="50">Susuh - Penteado Afro</option><option data-preco="40">Nailton - Xadrez</option><option data-preco="40">Nailton - Age of Empires</option><option data-preco="40">Ana - Xadrez</option><option data-preco="45">Carlos - Skate</option></select>
-      <button class="btn btn-dark" id="btnSalvarAgenda" style="margin-top:12px">Agendar</button>
-      <button class="btn btn-light" id="btnTestarAlarme" style="margin-top:8px">⏰ Testar despertador</button>
-      <button class="btn btn-light" id="btnTestarNotif" style="margin-top:8px">🔔 Testar notificação</button>
+    <div class="desktop-layout">
+      <aside class="sidebar-left">
+        <div class="card"><b>📚 Todas as categorias</b><div class="cat-list">
+          <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">8</span></div>
+          <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Culinária"><span>🍕 Culinária / Pizza</span><span class="cat-count">1</span></div>
+        </div></div>
+        <div class="card"><b>📅 Agendar rápido</b><p class="muted" style="margin-top:6px">Escolhe o professor no meio e clica em Agendar. O pacote já cria as aulas no calendário.</p></div>
+      </aside>
+      <main class="feed-center">
+        <div class="card"><b>📅 Sua Agenda</b><div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><button class="btn btn-light" id="btnMesPrev" style="flex:none;padding:8px 14px">◀</button><b id="calMesAno">Novembro de 2026</b><button class="btn btn-light" id="btnMesNext" style="flex:none;padding:8px 14px">▶</button></div><p class="muted" style="margin-top:8px">🟠 Laranja = hoje &nbsp; 🟢 Verde = dia com aula &nbsp; Cinza claro = dia que já passou</p><div class="cal-grid" id="calGrid"></div><label>Professor</label><select id="profAula"><option data-preco="60">Lekinho - Surf</option><option data-preco="50">Susuh - Penteado Afro</option><option data-preco="40">Nailton - Xadrez</option><option data-preco="40">Nailton - Age of Empires</option><option data-preco="70">Arthur - Pizza / Culinária</option><option data-preco="40">Ana - Xadrez</option><option data-preco="45">Carlos - Skate</option></select><button class="btn btn-dark" id="btnSalvarAgenda" style="margin-top:12px">Agendar</button><button class="btn btn-light" id="btnTestarAlarme" style="margin-top:8px">⏰ Testar despertador</button><button class="btn btn-light" id="btnTestarNotif" style="margin-top:8px">🔔 Testar notificação</button></div>
+        <div id="listaAgenda"></div>
+      </main>
+      <aside class="sidebar-right">
+        <div class="card"><b>⭐ Professores em destaque</b><div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">🍕</div><div><b>Arthur</b><div class="muted">Pizza - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div></div>
+        <div class="card"><b>🛡️ Lembrete</b><p class="muted" style="margin-top:8px;line-height:1.6">Encontro sempre em lugar público.<br>Se o aluno não aparecer, o sinal é dividido: 85% professor / 15% Aulaê.</p></div>
+        <div class="card" style="background:#FFF3E8"><b>📅 Pacote inteligente</b><p class="muted" style="margin-top:6px">Pacote cria as aulas uma a cada 2 dias, começando amanhã.</p></div>
+      </aside>
     </div>
-    <div id="listaAgenda"></div>
   </div>
+
+  <!-- CHAT -->
   <div class="wrap hidden" id="page-chat">
-    <div class="card">
-      <b>💬 Chat</b>
-      <p class="muted">Fale com seu professor antes da aula. Encontro sempre em lugar público.</p>
-      <div style="margin-top:12px"><b id="chatNome">Chat Lekinho</b><div id="chatMsgs"><div class="chat-bubble">Fala! Amanhã 05:30 na Atalaia, maré boa! 🏄</div></div><input id="chatInput" placeholder="Digite sua mensagem..."><button class="btn btn-dark" id="btnEnviarChat" style="margin-top:8px">Enviar</button></div>
+    <div class="desktop-layout">
+      <aside class="sidebar-left">
+        <div class="card"><b>💬 Conversas</b><div class="cat-list"><div class="cat-item" data-cat="Surf"><span>🏄 Lekinho</span><span class="cat-count">Online</span></div><div class="cat-item" data-cat="Culinária"><span>🍕 Arthur</span><span class="cat-count">Online</span></div><div class="cat-item" data-cat="Xadrez"><span>♟️ Nailton</span><span class="cat-count">Beta</span></div><div class="cat-item" data-cat="Penteado Afro"><span>💇 Susuh</span><span class="cat-count">Online</span></div></div></div>
+        <div class="card"><b>🛡️ Segurança</b><p class="muted" style="margin-top:6px;line-height:1.5">Nunca pague por fora do app. Combine tudo no chat e pague pelo Aulaê.</p></div>
+      </aside>
+      <main class="feed-center">
+        <div class="card"><b>💬 Chat</b><p class="muted">Fale com seu professor antes da aula. Encontro sempre em lugar público.</p><div style="margin-top:12px"><b id="chatNome">Chat Lekinho</b><div id="chatMsgs"><div class="chat-bubble">Fala! Amanhã 05:30 na Atalaia, maré boa! 🏄</div></div><input id="chatInput" placeholder="Digite sua mensagem..."><button class="btn btn-dark" id="btnEnviarChat" style="margin-top:8px">Enviar</button></div></div>
+      </main>
+      <aside class="sidebar-right">
+        <div class="card"><b>⭐ Professores em destaque</b><div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">🍕</div><div><b>Arthur</b><div class="muted">Pizza - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div></div>
+        <div class="card"><b>💡 Dica de chat</b><p class="muted" style="margin-top:8px;line-height:1.6">Pergunta: onde vai ser, que horas, o que levar, quanto tempo dura a aula.</p></div>
+      </aside>
     </div>
   </div>
+
+  <!-- PERFIL -->
   <div class="wrap hidden" id="page-perfil">
-    <div class="card">
-      <div style="display:flex;gap:12px;align-items:center">
-        <div class="prof-avatar" id="perfilAvatar">M</div>
-        <div><b id="perfilNome">Maicon</b><div class="muted">Aluno e Professor - Aracaju</div><div class="stars">★ 5.0 - 40 aulas</div></div>
-      </div>
-      <button class="btn btn-dark" id="btnEditarPerfil" style="margin-top:12px">✏️ Editar Perfil</button>
-      <div id="editPerfilBox" style="display:none;margin-top:12px;text-align:left">
-        <label>Nome</label><input id="editNome" placeholder="Seu nome">
-        <label>Sua descrição - vai aparecer em Buscar</label><textarea id="editBio" placeholder="Ex: Dou aula de surf há 5 anos, atendo na Atalaia e a domicílio..."></textarea>
-        <label>Foto de perfil</label><input type="file" id="editFoto" accept="image/*">
-        <button class="btn btn-dark" id="btnSalvarPerfil" style="margin-top:10px">Salvar mudanças</button>
-      </div>
-      <button class="btn btn-light" id="btnIndicarPerfil" style="margin-top:10px">🎁 Indicar amigo +10 créditos</button>
-      <button class="btn btn-light" id="btnAtivarNotif" style="margin-top:8px">🔔 Ativar notificações</button>
+    <div class="desktop-layout">
+      <aside class="sidebar-left">
+        <div class="card"><b>📚 Todas as categorias</b><div class="cat-list">
+          <div class="cat-item" data-cat="Tudo"><span>✨ Tudo</span><span class="cat-count">8</span></div>
+          <div class="cat-item" data-cat="Surf"><span>🏄 Surf</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Xadrez"><span>♟️ Xadrez</span><span class="cat-count">3</span></div>
+          <div class="cat-item" data-cat="Age of Empires"><span>🎮 Age of Empires</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Penteado Afro"><span>💇 Penteado Afro</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Skate"><span>🛹 Skate</span><span class="cat-count">1</span></div>
+          <div class="cat-item" data-cat="Culinária"><span>🍕 Culinária / Pizza</span><span class="cat-count">1</span></div>
+        </div></div>
+        <div class="card" style="background:#111;color:#fff"><b style="color:#fff">🎁 Indique e ganhe</b><p style="color:#ccc;font-size:13px;margin-top:6px;line-height:1.5">Indique um amigo e ganhe +10 créditos.</p><button class="btn btn-light btnIndicarSide" style="margin-top:10px">Indicar amigo</button></div>
+      </aside>
+      <main class="feed-center">
+        <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="prof-avatar" id="perfilAvatar">M</div><div><b id="perfilNome">Maicon</b><div class="muted">Aluno e Professor - Aracaju</div><div class="stars">★ 5.0 - 40 aulas</div></div></div><button class="btn btn-dark" id="btnEditarPerfil" style="margin-top:12px">✏️ Editar Perfil</button><div id="editPerfilBox" style="display:none;margin-top:12px;text-align:left"><label>Nome</label><input id="editNome" placeholder="Seu nome"><label>Sua descrição - vai aparecer em Buscar</label><textarea id="editBio" placeholder="Ex: Dou aula de surf há 5 anos, atendo na Atalaia e a domicílio..."></textarea><label>Foto de perfil</label><input type="file" id="editFoto" accept="image/*"><button class="btn btn-dark" id="btnSalvarPerfil" style="margin-top:10px">Salvar mudanças</button></div><button class="btn btn-light" id="btnIndicarPerfil" style="margin-top:10px">🎁 Indicar amigo +10 créditos</button><button class="btn btn-light" id="btnAtivarNotif" style="margin-top:8px">🔔 Ativar notificações</button></div>
+        <div class="card"><b>💰 Carteira</b><p style="font-size:28px;font-weight:900;margin-top:8px">R$ <span id="saldoReais">0,00</span></p><p class="muted"><span class="saldoTxt">0</span> créditos - 1 crédito = R$1 - Você coloca do seu bolso quando quiser.</p><button class="btn btn-dark" id="btnRecarregar" style="margin-top:10px">➕ Recarregar</button><button class="btn btn-light" id="btnVerCarteira" style="margin-top:8px">Ver extrato</button><button class="btn btn-light" id="btnCopiarPix" style="margin-top:8px">📋 Copiar Pix</button><div id="extratoBox" style="display:none;margin-top:12px"><b>Extrato</b><div id="extratoList"></div></div></div>
+        <div class="card"><b>⭐ Minhas avaliações</b><div id="listaAvaliacoes"></div></div>
+        <div class="card"><button class="btn btn-light" id="btnIndicar">🎁 Indicar amigo</button></div>
+      </main>
+      <aside class="sidebar-right">
+        <div class="card"><b>⭐ Professores em destaque</b><div class="side-prof"><div class="avatar">🍕</div><div><b>Arthur</b><div class="muted">Pizza - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Arthur - Culinária" data-preco="70" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">🏄</div><div><b>Lekinho</b><div class="muted">Surf - ★ 4.9</div></div><button class="btn btn-dark btnAgendar" data-prof="Lekinho - Surf" data-preco="60" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div><div class="side-prof"><div class="avatar">♟️</div><div><b>Nailton</b><div class="muted">Xadrez - ★ 5.0</div></div><button class="btn btn-dark btnAgendar" data-prof="Nailton - Xadrez" data-preco="40" style="flex:none;padding:8px 12px;font-size:12px">Agendar</button></div></div>
+        <div class="card"><b>🛡️ Como funciona</b><p class="muted" style="margin-top:8px;line-height:1.6">1. Escolhe o professor<br>2. Paga 50% de sinal<br>3. Faz a aula em lugar público<br>4. Paga 50% ao concluir</p></div>
+        <div class="card" style="background:#FFF3E8"><b>👥 Time Beta</b><p class="muted" style="margin-top:6px">Lekinho, Susuh, Nailton e Arthur testando com você.</p></div>
+      </aside>
     </div>
-    <div class="card">
-      <b>💰 Carteira</b>
-      <p style="font-size:28px;font-weight:900;margin-top:8px">R$ <span id="saldoReais">0,00</span></p>
-      <p class="muted"><span class="saldoTxt">0</span> créditos - 1 crédito = R$1 - Você coloca do seu bolso quando quiser.</p>
-      <button class="btn btn-dark" id="btnRecarregar" style="margin-top:10px">➕ Recarregar</button>
-      <button class="btn btn-light" id="btnVerCarteira" style="margin-top:8px">Ver extrato</button>
-      <button class="btn btn-light" id="btnCopiarPix" style="margin-top:8px">📋 Copiar Pix</button>
-      <div id="extratoBox" style="display:none;margin-top:12px"><b>Extrato</b><div id="extratoList"></div></div>
-    </div>
-    <div class="card"><b>⭐ Minhas avaliações</b><div id="listaAvaliacoes"></div></div>
-    <div class="card"><button class="btn btn-light" id="btnIndicar">🎁 Indicar amigo</button></div>
   </div>
+
   <nav>
     <button class="sel" data-page="feed"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">Início</span></button>
     <button data-page="buscar"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="nav-label">Buscar</span></button>
